@@ -5,7 +5,7 @@ import FilmFrame from './FilmFrame'
 import MemoryMessage from './MemoryMessage'
 import { memories, floatingMessages } from '../data/memories'
 
-const SPACING_VH = 55
+const SPACING_VH = 44
 
 /**
  * Cinematic vertical snake: a film-strip ribbon weaving down a very tall
@@ -61,7 +61,7 @@ export default function CinematicSnake({ onFinish }) {
     return arr
   }, [])
 
-  const amplitude = width * (mobile ? 0.15 : 0.23)
+  const amplitude = width * (mobile ? 0.1 : 0.23)
 
   return (
     <section ref={sectionRef} className="relative" style={{ height: `${items.length * SPACING_VH + 90}vh` }}>
@@ -157,7 +157,7 @@ export default function CinematicSnake({ onFinish }) {
           style={{ pointerEvents: showFinish ? 'auto' : 'none' }}
         >
           <Flag className="h-4 w-4" />
-          Ver mensaje final
+          Ir a modo fiesta
         </motion.button>
       </div>
     </section>

@@ -4,6 +4,7 @@ import { useAudioSequence } from './hooks/useAudioSequence'
 import WelcomeScreen from './components/WelcomeScreen'
 import BirthdayCelebration from './components/BirthdayCelebration'
 import CinematicSnake from './components/CinematicSnake'
+import MemeReel from './components/MemeReel'
 import FinalScene from './components/FinalScene'
 import MusicPlayer from './components/MusicPlayer'
 import ConfettiBackground from './components/ConfettiBackground'
@@ -26,13 +27,12 @@ export default function App() {
     }
   }, [scene, audio.current])
 
-  // When the second song ends, go to the final scene
-  useEffect(() => {
-    if (scene === 'memories' && audio.endedTrack === 1) {
-      const t = setTimeout(() => setScene('final'), 1200)
-      return () => clearTimeout(t)
-    }
-  }, [scene, audio.endedTrack])
+  // The final scene is reached at the end of the journey (snake -> memes ->
+  // "Ver mensaje final"), not when the song ends, since tracks are previews.
+
+  const scrollToMemes = useCallback(() => {
+    document.getElementById('memes')?.scrollIntoView({ behavior: 'smooth' })
+  }, [])
 
   const handleRestart = useCallback(() => {
     audio.reset()
@@ -45,7 +45,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#1a0b14] font-body text-pearl">
-      <ConfettiBackground active={confettiActive} density={scene === 'memories' ? 0.5 : 1} />
+      <ConfettiBackground active={confettiActive} density={scene === 'memories' ? 0.35 : 1} />
 
       <AnimatePresence mode="wait">
         {scene === 'welcome' && <WelcomeScreen key="welcome" onStart={handleStart} />}
@@ -62,7 +62,10 @@ export default function App() {
           />
         )}
         {scene === 'memories' && (
-          <CinematicSnake key="memories" onFinish={() => setScene('final')} />
+          <div key="memories">
+            <CinematicSnake onFinish={scrollToMemes} />
+            <MemeReel onFinish={() => setScene('final')} />
+          </div>
         )}
         {scene === 'final' && <FinalScene key="final" onRestart={handleRestart} />}
       </AnimatePresence>
