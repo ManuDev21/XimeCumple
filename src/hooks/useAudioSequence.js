@@ -102,23 +102,25 @@ export function useAudioSequence() {
         setIsPlaying(false)
         setEndedTrack(index)
         const next = index + 1
-        if (next < TRACKS.length) {
-          // small gap, then play next track
-          setTimeout(() => {
-            const nextAudio = audiosRef.current[next]
-            if (nextAudio) {
-              nextAudio.volume = isMuted ? 0 : volume
-              nextAudio
-                .play()
-                .then(() => {
-                  setCurrent(next)
-                  setIsPlaying(true)
-                  setEndedTrack(null)
-                })
-                .catch(() => setError('No se pudo reproducir la siguiente canción.'))
-            }
-          }, 900)
-        }
+        const target = next < TRACKS.length ? next : index // last track loops
+        // small gap, then play next track (or replay the last one)
+        setTimeout(() => {
+          const nextAudio = audiosRef.current[target]
+          if (nextAudio) {
+            try {
+              nextAudio.currentTime = 0
+            } catch {}
+            nextAudio.volume = isMuted ? 0 : volume
+            nextAudio
+              .play()
+              .then(() => {
+                setCurrent(target)
+                setIsPlaying(true)
+                setEndedTrack(null)
+              })
+              .catch(() => setError('No se pudo reproducir la siguiente canción.'))
+          }
+        }, 900)
       }
       audio?.addEventListener('ended', onEnded)
       return { audio, onEnded }

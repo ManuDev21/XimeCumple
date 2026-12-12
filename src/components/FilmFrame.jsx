@@ -1,5 +1,5 @@
 import { motion, useTransform } from 'framer-motion'
-import { Sparkles } from 'lucide-react'
+import { Sparkles, Star } from 'lucide-react'
 
 /** One cell of the cinematic film strip. */
 export default function FilmFrame({
@@ -33,6 +33,7 @@ export default function FilmFrame({
   })
 
   const hasSparkle = index % 4 === 1
+  const featured = !!memory.featured
 
   return (
     <motion.div
@@ -67,8 +68,12 @@ export default function FilmFrame({
                   src={memory.src}
                   alt={memory.phrase}
                   loading="lazy"
-                  className="block h-60 w-[min(74vw,320px)] object-cover md:h-80 md:w-[26rem]"
-                  style={{ filter: 'saturate(1.08) contrast(1.03)' }}
+                  className={
+                    featured
+                      ? 'block h-72 w-[min(82vw,380px)] object-cover md:h-96 md:w-[30rem]'
+                      : 'block h-60 w-[min(74vw,320px)] object-cover md:h-80 md:w-[26rem]'
+                  }
+                  style={{ filter: 'saturate(1.1) contrast(1.04)' }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
               </motion.div>
@@ -77,6 +82,16 @@ export default function FilmFrame({
               </p>
             </div>
           </motion.div>
+
+          {featured && (
+            <motion.div
+              className="absolute -left-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-champagne/60 bg-[#170c14] shadow-[0_0_18px_rgba(232,200,138,0.6)] md:-left-6"
+              animate={{ rotate: [0, 15, -10, 0], scale: [1, 1.15, 1] }}
+              transition={{ duration: 2.4, repeat: Infinity }}
+            >
+              <Star className="h-5 w-5 fill-champagne text-champagne" />
+            </motion.div>
+          )}
 
           {hasSparkle && (
             <motion.div

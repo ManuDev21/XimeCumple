@@ -1,5 +1,11 @@
 export const memories = [
   {
+    src: '/images/memories/XimeMemeEspecial.webp',
+    phrase: 'La estrella de la función.',
+    description: 'Primero y siempre: la más especial de todas.',
+    featured: true,
+  },
+  {
     src: '/images/memories/memory-01.jpg',
     phrase: 'Cada foto guarda un pedacito de tu historia.',
     description: 'El comienzo de tantos recuerdos juntos.',
@@ -89,6 +95,21 @@ export const memories = [
     src: '/images/memories/ximeMeme5.webp',
     phrase: 'Diagnóstico final.',
     description: 'Pura cosa buena. Receta: seguir igual.',
+  },
+  {
+    src: '/images/memories/XimeMeme6.webp',
+    phrase: 'Nivel de caos: controlado.',
+    description: 'Se hace la interesante, pero todos la queremos igual.',
+  },
+  {
+    src: '/images/memories/XimeMeme7.webp',
+    phrase: 'Evidencia número seis.',
+    description: 'Otro meme más para la colección infinita.',
+  },
+  {
+    src: '/images/memories/XimeMeme8.webp',
+    phrase: 'Caso cerrado.',
+    description: 'No hay defensa posible. Es un sol como la vida.',
   },
 ]
 
