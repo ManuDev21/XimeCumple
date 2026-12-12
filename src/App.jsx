@@ -1,0 +1,73 @@
+import { useCallback, useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { useAudioSequence } from './hooks/useAudioSequence'
+import WelcomeScreen from './components/WelcomeScreen'
+import BirthdayCelebration from './components/BirthdayCelebration'
+import CinematicSnake from './components/CinematicSnake'
+import FinalScene from './components/FinalScene'
+import MusicPlayer from './components/MusicPlayer'
+import ConfettiBackground from './components/ConfettiBackground'
+
+export default function App() {
+  const [scene, setScene] = useState('welcome')
+  const audio = useAudioSequence()
+
+  const handleStart = useCallback(() => {
+    setScene('celebration')
+    audio.start()
+  }, [audio])
+
+  // When "Las Mañanitas" ends, the audio hook auto-starts track 2.
+  // Move to the memories scene as soon as track 1 begins.
+  useEffect(() => {
+    if (scene === 'celebration' && audio.current === 1) {
+      setScene('memories')
+      window.scrollTo({ top: 0 })
+    }
+  }, [scene, audio.current])
+
+  // When the second song ends, go to the final scene
+  useEffect(() => {
+    if (scene === 'memories' && audio.endedTrack === 1) {
+      const t = setTimeout(() => setScene('final'), 1200)
+      return () => clearTimeout(t)
+    }
+  }, [scene, audio.endedTrack])
+
+  const handleRestart = useCallback(() => {
+    audio.reset()
+    window.scrollTo({ top: 0 })
+    setScene('welcome')
+  }, [audio])
+
+  const showMusicPlayer = scene !== 'welcome'
+  const confettiActive = scene === 'celebration' || scene === 'memories' || scene === 'final'
+
+  return (
+    <div className="min-h-screen bg-[#1a0b14] font-body text-pearl">
+      <ConfettiBackground active={confettiActive} density={scene === 'memories' ? 0.5 : 1} />
+
+      <AnimatePresence mode="wait">
+        {scene === 'welcome' && <WelcomeScreen key="welcome" onStart={handleStart} />}
+        {scene === 'celebration' && (
+          <BirthdayCelebration
+            key="celebration"
+            audioError={audio.error}
+            onDone={() => {
+              // skip to track 2 if user wants to continue early
+              audio.play(1)
+              setScene('memories')
+              window.scrollTo({ top: 0 })
+            }}
+          />
+        )}
+        {scene === 'memories' && (
+          <CinematicSnake key="memories" onFinish={() => setScene('final')} />
+        )}
+        {scene === 'final' && <FinalScene key="final" onRestart={handleRestart} />}
+      </AnimatePresence>
+
+      <MusicPlayer audio={audio} visible={showMusicPlayer} />
+    </div>
+  )
+}

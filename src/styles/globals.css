@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Quicksand", system-ui, sans-serif;
+
+  --color-rose-50: #fff5f8;
+  --color-rose-100: #ffe4ec;
+  --color-rose-200: #fecdd8;
+  --color-rose-300: #fda4af;
+  --color-rose-400: #fb7185;
+  --color-rose-500: #f43f5e;
+  --color-rose-600: #e11d48;
+  --color-blush-300: #f9c5d5;
+  --color-blush-400: #f5a8c0;
+  --color-pearl: #fdfbf7;
+  --color-champagne: #e8c88a;
+  --color-champagne-dark: #c9a24b;
+  --color-lilac: #c4b5fd;
+  --color-lilac-soft: #ede9fe;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-twinkle: twinkle 2.4s ease-in-out infinite;
+  --animate-pulse-glow: pulseGlow 2.6s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.8s linear infinite;
+  --animate-flicker: flicker 0.9s ease-in-out infinite alternate;
+  --animate-drift: drift 14s ease-in-out infinite alternate;
+  --animate-eq: eq 0.9s ease-in-out infinite;
+}
+
+@import "./animations.css";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: #1a0b14;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(244, 114, 182, 0.4);
+}
+
+/* Cinematic scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #241019;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #f43f5e, #e8c88a);
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

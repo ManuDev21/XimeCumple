@@ -1,0 +1,17 @@
+{
+  "name": "Feliz Cumpleaños, Ximena",
+  "short_name": "Cumpleaños Ximena",
+  "description": "Una experiencia digital de cumpleaños creada especialmente para Ximena Cordero Montoya.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a0b14",
+  "theme_color": "#4a1530",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

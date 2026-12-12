@@ -1,0 +1,98 @@
+import { motion, useTransform } from 'framer-motion'
+import { Sparkles } from 'lucide-react'
+
+/** One cell of the cinematic film strip. */
+export default function FilmFrame({
+  memory,
+  index,
+  total,
+  progress,
+  amplitude,
+  spacing,
+  mobile,
+  style,
+}) {
+  const phaseStep = (Math.PI * 2) / 3.4
+  const wobble = index % 2 === 0 ? 1 : -1
+
+  const x = useTransform(progress, (p) => {
+    const phase = p * Math.PI * 2 * 1.15 + index * phaseStep
+    return Math.sin(phase) * amplitude
+  })
+  const y = useTransform(progress, (p) => {
+    const phase = p * Math.PI * 2 * 1.15 + index * phaseStep
+    return Math.cos(phase * 0.75) * 30
+  })
+  const rotate = useTransform(progress, (p) => {
+    const phase = p * Math.PI * 2 * 1.15 + index * phaseStep
+    return Math.sin(phase + wobble * 0.5) * (mobile ? 3 : 5) + wobble * 1.5
+  })
+  const scale = useTransform(progress, (p) => {
+    const phase = p * Math.PI * 2 * 1.15 + index * phaseStep
+    return 1 - Math.abs(Math.cos(phase)) * 0.1
+  })
+
+  const hasSparkle = index % 4 === 1
+
+  return (
+    <motion.div
+      className="absolute left-1/2 top-0 z-0 will-change-transform"
+      style={{ x, y, rotate, scale, ...style }}
+    >
+      <div className="flex -translate-x-1/2 items-stretch">
+        {/* left sprocket holes */}
+        <div className="film-perf w-2.5 rounded-l-md bg-[#1c0f18]/90 md:w-3" />
+        {/* photo cell */}
+        <div className="relative">
+          <motion.div
+            initial={{ opacity: 0, y: 90, scale: 0.7, filter: 'blur(10px)' }}
+            whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+            viewport={{ once: true, margin: '-15% 0px' }}
+            transition={{ type: 'spring', stiffness: 160, damping: 13, mass: 0.9 }}
+            className="rounded-md bg-gradient-to-br from-[#fdfbf7] via-[#f5e9d8] to-[#e8c88a] p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.5)] md:p-2"
+          >
+            {/* continuous gentle bounce/floating */}
+            <motion.div
+              animate={{ y: [0, -9, 0], rotate: [0, 1.2, 0] }}
+              transition={{
+                duration: 3.6 + (index % 4) * 0.5,
+                repeat: Infinity,
+                ease: 'easeInOut',
+                delay: index * 0.15,
+              }}
+              className="relative overflow-hidden rounded-sm"
+            >
+              <img
+                src={memory.src}
+                alt={memory.phrase}
+                loading="lazy"
+                className="block h-44 w-56 object-cover md:h-56 md:w-72"
+                style={{ filter: 'saturate(1.05) contrast(1.02)' }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
+            </motion.div>
+            <p className="mt-1.5 px-1 pb-0.5 text-center font-body text-[11px] font-medium italic leading-tight text-[#6b4a3a] md:text-xs">
+              {memory.description}
+            </p>
+          </motion.div>
+
+          {hasSparkle && (
+            <motion.div
+              className="pointer-events-none absolute -right-3 -top-3"
+              animate={{ rotate: [0, 30, 0], scale: [1, 1.2, 1] }}
+              transition={{ duration: 3, repeat: Infinity }}
+            >
+              <Sparkles className="h-6 w-6 text-champagne drop-shadow-[0_0_8px_rgba(232,200,138,0.9)]" />
+            </motion.div>
+          )}
+        </div>
+        {/* right sprocket holes */}
+        <div className="film-perf w-2.5 rounded-r-md bg-[#1c0f18]/90 md:w-3" />
+      </div>
+      {/* index number, like film edge printing */}
+      <p className="mt-1 text-center font-mono text-[9px] tracking-[0.3em] text-pearl/30">
+        {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+      </p>
+    </motion.div>
+  )
+}
