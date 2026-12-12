@@ -68,11 +68,11 @@ export default function FilmFrame({
                   src={memory.src}
                   alt={memory.phrase}
                   loading="lazy"
-                  className={
+                  className={`${
                     featured
-                      ? 'block h-72 w-[min(82vw,380px)] object-cover md:h-96 md:w-[30rem]'
-                      : 'block h-60 w-[min(74vw,320px)] object-cover md:h-80 md:w-[26rem]'
-                  }
+                      ? 'h-72 w-[min(78vw,340px)] md:h-[27rem] md:w-[33rem]'
+                      : 'h-60 w-[min(74vw,320px)] md:h-80 md:w-[26rem]'
+                  } ${memory.fit === 'contain' ? 'object-contain bg-[#0d060c]' : 'object-cover'}`}
                   style={{ filter: 'saturate(1.1) contrast(1.04)' }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />

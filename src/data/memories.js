@@ -1,6 +1,7 @@
 export const memories = [
   {
     src: '/images/memories/XimeMemeEspecial.webp',
+    fit: 'contain',
     phrase: 'La estrella de la función.',
     description: 'Primero y siempre: la más especial de todas.',
     featured: true,
@@ -73,41 +74,49 @@ export const memories = [
   // --- Memes de Ximena (modo cotorreo) ---
   {
     src: '/images/memories/ximeMeme1.webp',
+    fit: 'contain',
     phrase: 'Modo meme activado.',
     description: 'Confirmado: es la dueña del meme oficial de la familia.',
   },
   {
     src: '/images/memories/ximeMeme2.webp',
+    fit: 'contain',
     phrase: 'Nivel de vibra: expert.',
     description: 'No se puede medir. Simplemente pasa.',
   },
   {
     src: '/images/memories/ximeMeme3.webp',
+    fit: 'contain',
     phrase: 'El grupo ya la adoptó.',
     description: 'Líder suprema del desorden creativo.',
   },
   {
     src: '/images/memories/ximeMeme4.webp',
+    fit: 'contain',
     phrase: 'Evidencia de arte.',
     description: 'El desorden también es una forma de arte.',
   },
   {
     src: '/images/memories/ximeMeme5.webp',
+    fit: 'contain',
     phrase: 'Diagnóstico final.',
     description: 'Pura cosa buena. Receta: seguir igual.',
   },
   {
     src: '/images/memories/XimeMeme6.webp',
+    fit: 'contain',
     phrase: 'Nivel de caos: controlado.',
     description: 'Se hace la interesante, pero todos la queremos igual.',
   },
   {
     src: '/images/memories/XimeMeme7.webp',
+    fit: 'contain',
     phrase: 'Evidencia número seis.',
     description: 'Otro meme más para la colección infinita.',
   },
   {
     src: '/images/memories/XimeMeme8.webp',
+    fit: 'contain',
     phrase: 'Caso cerrado.',
     description: 'No hay defensa posible. Es un sol como la vida.',
   },

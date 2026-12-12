@@ -7,6 +7,8 @@ import BalloonField from './BalloonField'
 import { memories, floatingMessages } from '../data/memories'
 
 const SPACING_VH = 44
+const TOP_OFFSET_VH = 18
+const FEATURED_EXTRA_VH = 16
 
 /**
  * Cinematic vertical snake: a film-strip ribbon weaving down a very tall
@@ -45,27 +47,32 @@ export default function CinematicSnake({ onFinish }) {
     onFinish?.()
   }
 
-  // Interleave memories with message cards
-  const items = useMemo(() => {
+  // Interleave memories with message cards, computing cumulative offsets so
+  // the featured frame gets extra breathing room and nothing hits the header.
+  const { items, totalVh } = useMemo(() => {
     const arr = []
     let msgIdx = 0
+    let acc = TOP_OFFSET_VH
     memories.forEach((m, i) => {
-      arr.push({ type: 'memory', data: m, key: `m-${i}` })
+      arr.push({ type: 'memory', data: m, key: `m-${i}`, topVh: acc })
+      acc += SPACING_VH + (m.featured ? FEATURED_EXTRA_VH : 0)
       if (i % 3 === 1 && msgIdx < floatingMessages.length) {
         arr.push({
           type: 'message',
           data: floatingMessages[msgIdx++ % floatingMessages.length],
           key: `msg-${i}`,
+          topVh: acc,
         })
+        acc += SPACING_VH
       }
     })
-    return arr
+    return { items: arr, totalVh: acc }
   }, [])
 
   const amplitude = width * (mobile ? 0.1 : 0.23)
 
   return (
-    <section ref={sectionRef} className="relative" style={{ height: `${items.length * SPACING_VH + 90}vh` }}>
+    <section ref={sectionRef} className="relative" style={{ height: `${totalVh + 90}vh` }}>
       {/* backdrop washes */}
       <div className="pointer-events-none absolute inset-0 animated-gradient-bg opacity-60" />
       <div className="pointer-events-none absolute left-1/2 top-0 h-[30vh] w-[80vw] -translate-x-1/2 rounded-full bg-rose-400/15 blur-[100px]" />
@@ -106,7 +113,7 @@ export default function CinematicSnake({ onFinish }) {
 
       {/* snake items — absolute positions along the tall section */}
       {items.map((item, i) => {
-        const style = { marginTop: `${i * SPACING_VH}vh` }
+        const style = { marginTop: `${item.topVh}vh` }
         return item.type === 'memory' ? (
           <FilmFrame
             key={item.key}
@@ -136,7 +143,7 @@ export default function CinematicSnake({ onFinish }) {
       {/* end marker */}
       <div
         className="absolute left-1/2 top-0 z-20 flex -translate-x-1/2 flex-col items-center gap-3"
-        style={{ marginTop: `${items.length * SPACING_VH + 8}vh` }}
+        style={{ marginTop: `${totalVh + 8}vh` }}
       >
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
