@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { PartyPopper, Flag, Film } from 'lucide-react'
 import { memeGifs } from '../data/gifs'
+import BalloonField from './BalloonField'
 
 /**
  * "Modo fiesta": grid of animated meme GIFs (cats, dogs, birthday, cheers)
@@ -12,6 +13,7 @@ export default function MemeReel({ onFinish }) {
       {/* ambient glows */}
       <div className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-rose-500/20 blur-[110px]" />
       <div className="pointer-events-none absolute -right-32 bottom-20 h-80 w-80 rounded-full bg-champagne/20 blur-[110px]" />
+      <BalloonField count={7} />
 
       <div className="relative z-10 mx-auto max-w-6xl">
         <motion.div

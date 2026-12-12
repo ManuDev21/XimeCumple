@@ -64,6 +64,32 @@ export const memories = [
     phrase: 'De todo corazón: feliz cumpleaños, Ximena.',
     description: 'Con cariño, para siempre.',
   },
+  // --- Memes de Ximena (modo cotorreo) ---
+  {
+    src: '/images/memories/ximeMeme1.webp',
+    phrase: 'Modo meme activado.',
+    description: 'Confirmado: es la dueña del meme oficial de la familia.',
+  },
+  {
+    src: '/images/memories/ximeMeme2.webp',
+    phrase: 'Nivel de vibra: expert.',
+    description: 'No se puede medir. Simplemente pasa.',
+  },
+  {
+    src: '/images/memories/ximeMeme3.webp',
+    phrase: 'El grupo ya la adoptó.',
+    description: 'Líder suprema del desorden creativo.',
+  },
+  {
+    src: '/images/memories/ximeMeme4.webp',
+    phrase: 'Evidencia de arte.',
+    description: 'El desorden también es una forma de arte.',
+  },
+  {
+    src: '/images/memories/ximeMeme5.webp',
+    phrase: 'Diagnóstico final.',
+    description: 'Pura cosa buena. Receta: seguir igual.',
+  },
 ]
 
 export const celebrationMessages = [

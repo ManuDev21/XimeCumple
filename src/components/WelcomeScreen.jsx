@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { Sparkles, Heart } from 'lucide-react'
 import FloatingElements from './FloatingElements'
+import BalloonField from './BalloonField'
 
 export default function WelcomeScreen({ onStart }) {
   return (
@@ -17,6 +18,7 @@ export default function WelcomeScreen({ onStart }) {
       <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-lilac/15 blur-[100px]" />
 
       <FloatingElements count={22} />
+      <BalloonField count={6} />
 
       <motion.div
         initial={{ opacity: 0, y: 30 }}

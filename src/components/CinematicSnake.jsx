@@ -3,6 +3,7 @@ import { motion, useScroll, useMotionValueEvent } from 'framer-motion'
 import { Clapperboard, PartyPopper, ChevronDown, Flag } from 'lucide-react'
 import FilmFrame from './FilmFrame'
 import MemoryMessage from './MemoryMessage'
+import BalloonField from './BalloonField'
 import { memories, floatingMessages } from '../data/memories'
 
 const SPACING_VH = 44
@@ -68,6 +69,7 @@ export default function CinematicSnake({ onFinish }) {
       {/* backdrop washes */}
       <div className="pointer-events-none absolute inset-0 animated-gradient-bg opacity-60" />
       <div className="pointer-events-none absolute left-1/2 top-0 h-[30vh] w-[80vw] -translate-x-1/2 rounded-full bg-rose-400/15 blur-[100px]" />
+      <BalloonField count={10} />
 
       {/* header */}
       <div className="absolute left-1/2 top-[4vh] z-20 -translate-x-1/2 text-center">

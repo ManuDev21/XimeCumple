@@ -49,31 +49,33 @@ export default function FilmFrame({
             whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
             viewport={{ once: true, margin: '-15% 0px' }}
             transition={{ type: 'spring', stiffness: 160, damping: 13, mass: 0.9 }}
-            className="rounded-md bg-gradient-to-br from-[#fdfbf7] via-[#f5e9d8] to-[#e8c88a] p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.5)] md:p-2"
+            className="neon-frame rounded-2xl bg-gradient-to-br from-rose-500 via-fuchsia-400 to-champagne p-[3px]"
           >
-            {/* continuous gentle bounce/floating */}
-            <motion.div
-              animate={{ y: [0, -9, 0], rotate: [0, 1.2, 0] }}
-              transition={{
-                duration: 3.6 + (index % 4) * 0.5,
-                repeat: Infinity,
-                ease: 'easeInOut',
-                delay: index * 0.15,
-              }}
-              className="relative overflow-hidden rounded-sm"
-            >
-              <img
-                src={memory.src}
-                alt={memory.phrase}
-                loading="lazy"
-                className="block h-44 w-56 object-cover md:h-56 md:w-72"
-                style={{ filter: 'saturate(1.05) contrast(1.02)' }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
-            </motion.div>
-            <p className="mt-1.5 px-1 pb-0.5 text-center font-body text-[11px] font-medium italic leading-tight text-[#6b4a3a] md:text-xs">
-              {memory.description}
-            </p>
+            <div className="rounded-[13px] border border-champagne/25 bg-[#170c14]/95 p-2.5 md:p-3">
+              {/* continuous gentle bounce/floating */}
+              <motion.div
+                animate={{ y: [0, -9, 0], rotate: [0, 1.2, 0] }}
+                transition={{
+                  duration: 3.6 + (index % 4) * 0.5,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                  delay: index * 0.15,
+                }}
+                className="relative overflow-hidden rounded-lg"
+              >
+                <img
+                  src={memory.src}
+                  alt={memory.phrase}
+                  loading="lazy"
+                  className="block h-60 w-[min(74vw,320px)] object-cover md:h-80 md:w-[26rem]"
+                  style={{ filter: 'saturate(1.08) contrast(1.03)' }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+              </motion.div>
+              <p className="mt-2 px-1 pb-0.5 text-center font-body text-[11px] font-medium italic leading-tight text-pearl/75 md:text-xs">
+                {memory.description}
+              </p>
+            </div>
           </motion.div>
 
           {hasSparkle && (

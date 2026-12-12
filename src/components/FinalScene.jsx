@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { RotateCcw, Heart, Sparkles } from 'lucide-react'
 import FloatingElements from './FloatingElements'
+import BalloonField from './BalloonField'
 
 export default function FinalScene({ onRestart }) {
   return (
@@ -17,6 +18,7 @@ export default function FinalScene({ onRestart }) {
       <div className="pointer-events-none absolute -right-40 top-0 h-96 w-96 rounded-full bg-lilac/20 blur-[120px]" />
 
       <FloatingElements count={26} />
+      <BalloonField count={8} />
 
       {/* light rays */}
       <div className="pointer-events-none absolute inset-0 opacity-30">
